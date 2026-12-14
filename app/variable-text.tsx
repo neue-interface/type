@@ -50,13 +50,13 @@ export default function VariableText({ fontClassName }: { fontClassName: string 
     >
       <span className="variable-text-stack">
         <span className={`variable-text variable-text-outline ${fontClassName}`} aria-hidden="true">
-          Text
+          Type
         </span>
         <span
           className={`variable-text variable-text-foreground ${fontClassName}`}
           style={{ fontVariationSettings: `"wght" ${200 + value * 7}, "wdth" ${62 + value * 0.63}` }}
         >
-          Text
+          Type
         </span>
       </span>
     </div>
