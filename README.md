@@ -1,5 +1,7 @@
 # Neue Interface — Type
 
+![Type — Neue Interface](app/opengraph-image.png)
+
 A collection of interactive experiments in typography, interaction, and space.
 
 ## Getting started
@@ -12,6 +14,8 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) to explore the demos.
+
+Set `NEXT_PUBLIC_SITE_URL` to the public site URL when building for production so social previews use the correct image URL. On Vercel, Next.js can also infer the deployment URL.
 
 ## Experiments
 
