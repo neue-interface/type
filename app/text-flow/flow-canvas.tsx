@@ -98,13 +98,13 @@ export default function FlowCanvas() {
     el.width = size.width * ratio;
     el.height = size.height * ratio;
     ctx.scale(ratio, ratio);
-    ctx.fillStyle = "#363631";
-    ctx.font = "16px Georgia, 'Times New Roman', serif";
+    ctx.fillStyle = "#404040";
+    ctx.font = "15px Georgia, 'Times New Roman', serif";
     ctx.textBaseline = "top";
     const gap = COLUMN_GAP;
     const columns = getColumnCount(size.width);
     const colWidth = (size.width - gap * (columns - 1)) / columns;
-    const lineHeight = 25;
+    const lineHeight = 26;
     let paragraph = 0;
     let word = 0;
     for (let col = 0; col < columns; col++) {
@@ -284,7 +284,7 @@ export default function FlowCanvas() {
   return (
     <section className="workspace" aria-label="Interactive text flow experiment">
       <DemoHeader onClear={() => { setShapes([]); setSelected(null); setGuides([]); }} />
-      <div className="flow-stage" ref={stage} onPointerDown={begin} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onDragOver={(event) => event.preventDefault()} onDrop={dropImage}>
+      <div className="flow-stage" ref={stage} aria-label="Draw rectangles to reflow the text. Move or resize a rectangle, drop an image onto it, or select it and press Backspace to delete it." onPointerDown={begin} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onDragOver={(event) => event.preventDefault()} onDrop={dropImage}>
         <canvas ref={canvas} aria-hidden="true" />
         <span className="sr-only">{passage}</span>
         {shapes.map((shape) => <div key={shape.id} data-shape={shape.id} className={`shape ${selected === shape.id ? "selected" : ""}`} style={{ left: `${shape.x}%`, top: `${shape.y}%`, width: `${shape.w}%`, height: `${shape.h}%`, backgroundImage: shape.image ? `url("${shape.image}")` : undefined }} aria-label="Rectangle object">{squareSnap === shape.id && <span className="snap-label">Square</span>}{selected === shape.id && <span className="resize-handle" data-resize="true" />}</div>)}

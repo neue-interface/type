@@ -12,12 +12,17 @@ const demos = [
 
 export default function DemoList() {
   const list = useRef<HTMLDivElement>(null);
-  const [highlight, setHighlight] = useState({ top: 0, height: 0, visible: false });
+  const [highlight, setHighlight] = useState({ top: 0, height: 0, visible: false, animate: false });
 
   function activate(element: HTMLElement) {
     const parent = list.current;
     if (!parent) return;
-    setHighlight({ top: element.offsetTop, height: element.offsetHeight, visible: true });
+    setHighlight((current) => ({
+      top: element.offsetTop,
+      height: element.offsetHeight,
+      visible: true,
+      animate: current.visible,
+    }));
   }
 
   return (
@@ -36,6 +41,7 @@ export default function DemoList() {
         <span
           className="demo-highlight"
           aria-hidden="true"
+          data-moving={highlight.animate}
           style={{ transform: `translateY(${highlight.top}px)`, height: highlight.height, opacity: highlight.visible ? 1 : 0 }}
         />
         {demos.map((demo) => (
